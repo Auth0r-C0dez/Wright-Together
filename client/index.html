@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <title>Wright Together</title>
+  <link rel="icon" href="/wt.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/editor.js"></script>
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand"><img width="38" height="38" src="/wt.svg" alt="">Wright Together</div>
+    <a class="new" href="/"><span>+</span> New document</a>
+    <button id="open">Open file…</button>
+    <input hidden type="file" id="file" accept=".txt,.md,.markdown,text/plain,text/markdown">
+    <h2>Recent documents</h2>
+    <nav id="recent" aria-label="Recent documents"></nav>
+    <button id="profile" title="Change display name"><span class="avatar"></span><span id="name"></span><span>✎</span></button>
+  </aside>
+  <main>
+    <header>
+      <button id="menu" aria-label="Toggle sidebar" title="Toggle sidebar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 4v16"/></svg></button>
+      <strong id="title">Untitled</strong>
+      <div id="people" aria-label="Participants"></div>
+      <button id="share"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Share</button>
+    </header>
+    <div class="tools">
+      <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v3"/></svg></button>
+      <button id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v3"/></svg></button>
+      <select id="format" aria-label="File format"><option value="txt">Plain text</option><option value="md">Markdown</option></select>
+      <button hidden id="previewButton" aria-controls="preview" aria-pressed="false">Preview</button>
+      <button id="appearance" title="Text style, size and color">Aa</button>
+      <button id="download" aria-label="Download file" title="Download file"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+      <button hidden id="delete" title="Delete document" aria-label="Delete document"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+      <span id="status" role="status">Connecting…</span>
+    </div>
+    <div id="workspace">
+      <section id="sourcePane" aria-label="Editor">
+        <div class="paneTitle">Markdown</div>
+        <div id="editor"></div>
+      </section>
+      <section hidden id="previewPane" aria-label="Rendered Markdown">
+        <div class="paneTitle">Preview</div>
+        <article id="preview" tabindex="0"></article>
+      </section>
+    </div>
+    <section hidden id="library">
+      <img width="64" height="64" src="/wt.svg" alt="">
+      <h1>Wright Together</h1>
+      <p>Choose a recent document or start a new one.</p>
+      <a href="/">+ New document</a>
+    </section>
+    <footer><span id="filename">Untitled.txt</span><span id="count"></span></footer>
+  </main>
+  <dialog id="downloads" aria-labelledby="exportTitle">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h1 id="exportTitle">Download as</h1>
+    <button data-export="pdf"><b>PDF</b><span>Formatted pages with images</span></button>
+    <button data-export="md"><b>MD</b><span>Markdown with embedded images</span></button>
+    <button data-export="txt"><b>TXT</b><span>Plain text with attachment labels</span></button>
+    <p id="exportStatus" role="status"></p>
+  </dialog>
+  <dialog id="invite">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h1>Share document</h1>
+    <p>Anyone with this link can read and edit.</p>
+    <select id="network" aria-label="Sharing network"></select>
+    <p id="hint" role="status"></p>
+    <input id="link" aria-label="Document link" readonly>
+    <button id="copy">Copy link</button>
+    <button id="revoke" hidden>Stop sharing this file</button>
+  </dialog>
+  <dialog id="styles">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h1>Text appearance</h1>
+    <p>Applies to the whole document for everyone. Downloaded files keep their original text.</p>
+    <label>Font <select id="font"><option value="serif">Serif</option><option value="sans">Sans serif</option><option value="mono">Monospace</option></select></label>
+    <label>Style <select id="style"><option value="normal">Regular</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="both">Bold italic</option></select></label>
+    <label>Size <select id="size"><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option></select></label>
+    <label>Color <input id="color" type="color"></label>
+    <button id="reset">Restore defaults</button>
+  </dialog>
+  <dialog id="removed">
+    <h1>Document deleted</h1>
+    <p>This link is no longer active.</p>
+  </dialog>
+  <div id="fileMenu" hidden>
+    <button id="renameFile">Rename</button>
+    <button id="deleteFile">Delete</button>
+  </div>
+  <dialog id="fileDialog" aria-labelledby="actionTitle">
+    <form id="fileForm">
+      <h1 id="actionTitle"></h1>
+      <p id="actionDetails"></p>
+      <input id="newName" aria-label="File name" maxlength="100" required autocomplete="off">
+      <p id="actionError" role="alert"></p>
+      <div class="actions">
+        <button id="cancelAction" type="button">Cancel</button>
+        <button id="confirmAction" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

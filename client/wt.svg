@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>Wright Together</title>
+  <rect width="48" height="48" rx="14" fill="#115D50"/>
+  <path d="M6 17 11 36 17 21 23 36 34 12" stroke="#fff" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 12H41M34 12V36" stroke="#98F1C4" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
